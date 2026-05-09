@@ -9,7 +9,6 @@ local userInputService = game:GetService("UserInputService")
 
 -- Settings
 local settings = {
-    pitch = "None",  -- "Up", "None", "Down"
     yaw = "Backwards", -- "AtTargets", "Backwards", "LocalView"
     yawJitter = 0,
     active = false
@@ -27,8 +26,8 @@ screenGui.ResetOnSpawn = false
 screenGui.Parent = player:WaitForChild("PlayerGui")
 
 local mainFrame = Instance.new("Frame")
-mainFrame.Size = UDim2.new(0, 300, 0, 380)
-mainFrame.Position = UDim2.new(0.5, -150, 0.5, -190)
+mainFrame.Size = UDim2.new(0, 300, 0, 330)  -- Made smaller since pitch section removed
+mainFrame.Position = UDim2.new(0.5, -150, 0.5, -165)
 mainFrame.BackgroundColor3 = Color3.fromRGB(20, 20, 30)
 mainFrame.BackgroundTransparency = 0.1
 mainFrame.BorderSizePixel = 0
@@ -70,55 +69,10 @@ title.Font = Enum.Font.GothamBold
 title.TextSize = 18
 title.Parent = mainFrame
 
--- Pitch Section
-local pitchLabel = Instance.new("TextLabel")
-pitchLabel.Size = UDim2.new(1, 0, 0, 25)
-pitchLabel.Position = UDim2.new(0, 0, 0, 45)
-pitchLabel.Text = "PITCH:"
-pitchLabel.TextColor3 = Color3.fromRGB(200, 200, 200)
-pitchLabel.BackgroundTransparency = 1
-pitchLabel.Font = Enum.Font.Gotham
-pitchLabel.TextSize = 14
-pitchLabel.Parent = mainFrame
-
-local pitchButtons = Instance.new("Frame")
-pitchButtons.Size = UDim2.new(1, 0, 0, 30)
-pitchButtons.Position = UDim2.new(0, 0, 0, 70)
-pitchButtons.BackgroundTransparency = 1
-pitchButtons.Parent = mainFrame
-
-local pitchOptions = {"Up", "None", "Down"}
-for i, option in ipairs(pitchOptions) do
-    local btn = Instance.new("TextButton")
-    btn.Size = UDim2.new(0.3, -5, 1, -5)
-    btn.Position = UDim2.new((i-1) * 0.34, 0, 0, 0)
-    btn.Text = option
-    btn.BackgroundColor3 = Color3.fromRGB(60, 60, 70)
-    btn.TextColor3 = Color3.fromRGB(255, 255, 255)
-    btn.Font = Enum.Font.Gotham
-    btn.TextSize = 12
-    btn.BorderSizePixel = 0
-    btn.Parent = pitchButtons
-    
-    btn.MouseButton1Click:Connect(function()
-        settings.pitch = option
-        for _, b in pairs(pitchButtons:GetChildren()) do
-            if b:IsA("TextButton") then
-                b.BackgroundColor3 = Color3.fromRGB(60, 60, 70)
-            end
-        end
-        btn.BackgroundColor3 = Color3.fromRGB(100, 100, 150)
-    end)
-    
-    if option == "None" then
-        btn.BackgroundColor3 = Color3.fromRGB(100, 100, 150)
-    end
-end
-
--- Yaw Section
+-- Yaw Section (moved up since pitch is gone)
 local yawLabel = Instance.new("TextLabel")
 yawLabel.Size = UDim2.new(1, 0, 0, 25)
-yawLabel.Position = UDim2.new(0, 0, 0, 115)
+yawLabel.Position = UDim2.new(0, 0, 0, 45)
 yawLabel.Text = "YAW:"
 yawLabel.TextColor3 = Color3.fromRGB(200, 200, 200)
 yawLabel.BackgroundTransparency = 1
@@ -128,7 +82,7 @@ yawLabel.Parent = mainFrame
 
 local yawButtons = Instance.new("Frame")
 yawButtons.Size = UDim2.new(1, 0, 0, 30)
-yawButtons.Position = UDim2.new(0, 0, 0, 140)
+yawButtons.Position = UDim2.new(0, 0, 0, 70)
 yawButtons.BackgroundTransparency = 1
 yawButtons.Parent = mainFrame
 
@@ -160,10 +114,10 @@ for i, option in ipairs(yawOptions) do
     end
 end
 
--- Yaw Jitter Slider (unchanged)
+-- Yaw Jitter Slider
 local jitterLabel = Instance.new("TextLabel")
 jitterLabel.Size = UDim2.new(1, 0, 0, 25)
-jitterLabel.Position = UDim2.new(0, 0, 0, 180)
+jitterLabel.Position = UDim2.new(0, 0, 0, 115)
 jitterLabel.Text = "YAW JITTER: 0°"
 jitterLabel.TextColor3 = Color3.fromRGB(200, 200, 200)
 jitterLabel.BackgroundTransparency = 1
@@ -173,7 +127,7 @@ jitterLabel.Parent = mainFrame
 
 local slider = Instance.new("Frame")
 slider.Size = UDim2.new(0.8, 0, 0, 4)
-slider.Position = UDim2.new(0.1, 0, 0, 210)
+slider.Position = UDim2.new(0.1, 0, 0, 145)
 slider.BackgroundColor3 = Color3.fromRGB(80, 80, 90)
 slider.BorderSizePixel = 0
 slider.Parent = mainFrame
@@ -223,7 +177,7 @@ updateSlider(0)
 -- Activation Display
 local activeLabel = Instance.new("TextLabel")
 activeLabel.Size = UDim2.new(1, 0, 0, 40)
-activeLabel.Position = UDim2.new(0, 0, 0, 240)
+activeLabel.Position = UDim2.new(0, 0, 0, 175)
 activeLabel.Text = "🔴 INACTIVE (Press F6)"
 activeLabel.TextColor3 = Color3.fromRGB(255, 100, 100)
 activeLabel.BackgroundTransparency = 1
@@ -233,7 +187,7 @@ activeLabel.Parent = mainFrame
 
 local psText = Instance.new("TextLabel")
 psText.Size = UDim2.new(1, 0, 0, 50)
-psText.Position = UDim2.new(0, 0, 0, 290)
+psText.Position = UDim2.new(0, 0, 0, 225)
 psText.Text = "P.S. Press F6 to activate anti-aim!\nEveryone sees your silly spins!"
 psText.TextColor3 = Color3.fromRGB(150, 150, 150)
 psText.BackgroundTransparency = 1
@@ -260,7 +214,7 @@ local function getNearestPlayer(rootPart)
     return closest
 end
 
--- Main loop with SHARP JITTER (no smooth sine wave!)
+-- Main loop with SHARP JITTER (pitch removed entirely)
 runService.RenderStepped:Connect(function()
     if not settings.active then return end
     
@@ -286,27 +240,18 @@ runService.RenderStepped:Connect(function()
         targetYaw = camera.CFrame:toEulerAnglesXYZ()
     end
     
-    -- SHARP JITTER - Random snap changes instead of smooth sine wave
+    -- SHARP JITTER - Random snap changes
     if settings.yawJitter ~= 0 then
         local now = tick()
         if now - lastJitterUpdate > jitterUpdateSpeed then
             lastJitterUpdate = now
-            -- Random sharp angle within range (instant teleport-level snapping)
             currentSharpJitter = (math.random() * 2 - 1) * settings.yawJitter
         end
         targetYaw = targetYaw + currentSharpJitter
     end
     
-    -- Pitch (limited to prevent flying, but kept at original values per your request)
-    local targetPitch = 0
-    if settings.pitch == "Up" then
-        targetPitch = -90
-    elseif settings.pitch == "Down" then
-        targetPitch = 90
-    end
-    
-    -- Apply CFrame (replicates to all players automatically!)
-    rootPart.CFrame = CFrame.new(rootPart.Position) * CFrame.Angles(math.rad(targetPitch), math.rad(targetYaw), 0)
+    -- Apply CFrame (no pitch, horizontal rotation only!)
+    rootPart.CFrame = CFrame.new(rootPart.Position) * CFrame.Angles(0, math.rad(targetYaw), 0)
 end)
 
 -- Toggle on F6
@@ -317,7 +262,7 @@ userInputService.InputBegan:Connect(function(input, gameProcessed)
         if settings.active then
             activeLabel.Text = "🟢 ACTIVE! SPIN TO WIN! 🟢"
             activeLabel.TextColor3 = Color3.fromRGB(100, 255, 100)
-            print("🤪 ANTI-AIM ACTIVATED - Get ready to spin! 🤪")
+            print("🤪 ANTI-AIM ACTIVATED - Yaw only! Get ready to spin! 🤪")
         else
             activeLabel.Text = "🔴 INACTIVE (Press F6)"
             activeLabel.TextColor3 = Color3.fromRGB(255, 100, 100)
@@ -326,6 +271,6 @@ userInputService.InputBegan:Connect(function(input, gameProcessed)
     end
 end)
 
-print("✅ Anti-Aim Battles script loaded! (SHARP JITTER EDITION)")
+print("✅ Anti-Aim Battles script loaded! (NO PITCH - YAW ONLY)")
 print("💡 Press F6 to toggle, drag the GUI anywhere, have fun spinning!")
-print("⚡ Jitter is now SHARP and SNAPPY - no smooth wobbles!")
+print("⚡ Jitter is SHARP and SNAPPY - horizontal chaos only!")
